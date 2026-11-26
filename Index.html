@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutureAI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080d1c;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  text-align: center;
+  border-bottom: 1px solid #26304a;
+}
+h1 {
+  color: #38d9ff;
+  font-size: 32px;
+  margin: 0;
+}
+header p { color: #aab5ce; }
+main {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+}
+h2 { font-size: 27px; }
+.description { color: #aab5ce; }
+.chat {
+  margin-top: 35px;
+  background: #111a30;
+  border: 1px solid #263c62;
+  border-radius: 15px;
+  padding: 15px;
+}
+#messages {
+  min-height: 180px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #1b2945;
+}
+form {
+  display: flex;
+  gap: 8px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #344565;
+  background: #080d1c;
+  color: white;
+}
+button {
+  padding: 12px 18px;
+  background: #00bfe9;
+  color: #06101d;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  color: #71809d;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1> FUTURE AI </h1>
+  <p>El futuro comienza aquí</p>
+</header>
+
+<main>
+  <h2>Bienvenido a FutureAI</h2>
+  <p class="description">
+    Tu espacio para explorar el futuro de la inteligencia artificial.
+  </p>
+
+  <div class="chat">
+    <div id="messages">
+      <div class="message">
+        FutureAI: ¡Hola! Soy tu asistente. 
+        ¿Qué te gustaría explorar hoy?
+      </div>
+    </div>
+
+    <form id="chatForm">
+      <input id="userInput" placeholder="Escribe tu mensaje..." required>
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+</main>
+
+<footer>
+  FutureAI © 2026
+</footer>
+
+<script>
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userInput");
+const messages = document.getElementById("messages");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const question = input.value.trim();
+  if (!question) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message";
+  userMessage.textContent = "Tú: " + question;
+  messages.appendChild(userMessage);
+
+  const answer = document.createElement("div");
+  answer.className = "message";
+  answer.textContent =
+    "FutureAI: ¡Gracias por tu mensaje! El sistema de inteligencia artificial estará conectado próximamente.";
+  messages.appendChild(answer);
+
+  input.value = "";
+});
+</script>
+
+</body>
+</html>
