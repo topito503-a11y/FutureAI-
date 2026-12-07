@@ -4,135 +4,325 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FutureAI</title>
+<title>FutureAI - Beyond the Universe</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #080d1c;
+  min-height: 100vh;
+  background: #050816;
   color: white;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(2px 2px at 15% 20%, white, transparent),
+    radial-gradient(2px 2px at 80% 15%, #7ddcff, transparent),
+    radial-gradient(2px 2px at 65% 70%, white, transparent),
+    radial-gradient(2px 2px at 30% 85%, #7ddcff, transparent),
+    radial-gradient(1px 1px at 90% 55%, white, transparent),
+    radial-gradient(ellipse at 50% 45%, #101e49, #050816 75%);
+  background-size: 180px 180px, 230px 230px,
+    200px 200px, 250px 250px, 170px 170px, cover;
+}
+
 header {
-  padding: 22px;
   text-align: center;
-  border-bottom: 1px solid #26304a;
+  padding: 24px 12px;
+  border-bottom: 1px solid #193d69;
+  background: rgba(5, 10, 30, 0.8);
 }
+
 h1 {
-  color: #38d9ff;
-  font-size: 32px;
   margin: 0;
+  font-size: 32px;
+  letter-spacing: 5px;
+  color: #54caff;
+  text-shadow: 0 0 18px #168cff;
 }
-header p { color: #aab5ce; }
+
+header p {
+  color: #a9c7e8;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
 main {
-  max-width: 650px;
-  margin: 50px auto;
-  padding: 20px;
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 18px 45px;
   text-align: center;
 }
-h2 { font-size: 27px; }
-.description { color: #aab5ce; }
+
+.planet-area {
+  height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.planet {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 30% 28%, #a5f2ff, #1685e9 30%, #092d81 65%, #020b2e);
+  box-shadow:
+    0 0 25px #168cff,
+    0 0 65px #0757c9,
+    inset -15px -10px 30px #02051d;
+}
+
+.planet::before {
+  content: "";
+  position: absolute;
+  inset: 15px 30px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    160deg,
+    transparent 0 17px,
+    rgba(115, 226, 255, 0.18) 18px 22px,
+    transparent 23px 36px
+  );
+  transform: rotate(-15deg);
+}
+
+.ring {
+  width: 310px;
+  height: 95px;
+  border: 5px solid #56d9ff;
+  border-left-color: #2365d9;
+  border-right-color: #b38cff;
+  border-radius: 50%;
+  position: absolute;
+  z-index: 3;
+  transform: rotate(-22deg);
+  box-shadow: 0 0 15px #249cff, inset 0 0 12px #249cff;
+}
+
+.planet-glow {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: #168cff;
+  opacity: 0.12;
+  filter: blur(40px);
+}
+
+h2 {
+  color: #76d9ff;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.description {
+  color: #a8bcd9;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  padding: 9px 15px;
+  border: 1px solid #256c9e;
+  border-radius: 30px;
+  color: #72dfff;
+  font-size: 12px;
+  margin: 12px 0 20px;
+  background: rgba(15, 75, 130, 0.2);
+}
+
 .chat {
-  margin-top: 35px;
-  background: #111a30;
-  border: 1px solid #263c62;
-  border-radius: 15px;
-  padding: 15px;
-}
-#messages {
-  min-height: 180px;
+  margin: 15px auto;
+  max-width: 620px;
+  padding: 18px;
+  background: rgba(10, 19, 44, 0.92);
+  border: 1px solid #285c91;
+  border-radius: 17px;
+  box-shadow: 0 0 25px rgba(0, 119, 255, 0.12);
   text-align: left;
-  overflow-wrap: anywhere;
 }
+
+.chat h3 {
+  color: #66d7ff;
+  text-align: center;
+  margin-top: 0;
+}
+
+#messages {
+  min-height: 110px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
 .message {
-  padding: 12px;
-  margin: 10px 0;
+  padding: 11px 13px;
+  margin: 9px 0;
   border-radius: 10px;
-  background: #1b2945;
+  background: #14294d;
+  color: #e4f4ff;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
-form {
+
+.message.user {
+  background: #123e68;
+  text-align: right;
+}
+
+.input-area {
   display: flex;
   gap: 8px;
+  margin-top: 12px;
 }
+
 input {
-  flex: 1;
   min-width: 0;
-  padding: 14px;
+  flex: 1;
+  padding: 13px;
   border-radius: 9px;
-  border: 1px solid #344565;
-  background: #080d1c;
+  border: 1px solid #347bb4;
+  background: #071329;
   color: white;
+  font-size: 14px;
+  outline: none;
 }
+
 button {
-  padding: 12px 18px;
-  background: #00bfe9;
-  color: #06101d;
+  padding: 12px 17px;
+  background: linear-gradient(120deg, #087bdc, #6844cf);
+  color: white;
   border: none;
   border-radius: 9px;
+  cursor: pointer;
   font-weight: bold;
 }
+
+button:hover {
+  filter: brightness(1.2);
+}
+
 footer {
+  padding: 20px;
+  color: #6686aa;
   text-align: center;
-  color: #71809d;
-  padding: 25px;
+  font-size: 12px;
+  border-top: 1px solid #193d69;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 25px; }
+  .planet-area { height: 270px; }
+  .planet { width: 145px; height: 145px; }
+  .ring { width: 265px; height: 80px; }
+  .input-area { flex-wrap: wrap; }
+  .input-area button { width: 100%; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1> FUTURE AI </h1>
-  <p>El futuro comienza aquí</p>
+  <h1>FUTURE AI</h1>
+  <p>BEYOND THE UNIVERSE</p>
 </header>
 
 <main>
-  <h2>Bienvenido a FutureAI</h2>
+
+  <div class="planet-area">
+    <div class="planet-glow"></div>
+    <div class="planet"></div>
+    <div class="ring"></div>
+  </div>
+
+  <h2>WELCOME TO THE FUTURE</h2>
+
   <p class="description">
-    Tu espacio para explorar el futuro de la inteligencia artificial.
+    Explore a new digital universe.<br>
+    Intelligence, technology and imagination without limits.
   </p>
 
-  <div class="chat">
+  <div class="status">
+    ● FUTUREAI SYSTEM ONLINE
+  </div>
+
+  <section class="chat">
+    <h3>✦ FUTUREAI ASSISTANT ✦</h3>
+
     <div id="messages">
       <div class="message">
-        FutureAI: ¡Hola! Soy tu asistente. 
-        ¿Qué te gustaría explorar hoy?
+        FutureAI: ¡Hola! Bienvenido a nuestro universo.
+        La conexión con la inteligencia artificial está pendiente.
       </div>
     </div>
 
-    <form id="chatForm">
-      <input id="userInput" placeholder="Escribe tu mensaje..." required>
-      <button type="submit">Enviar</button>
-    </form>
-  </div>
+    <div class="input-area">
+      <input
+        id="question"
+        type="text"
+        placeholder="Escribe tu mensaje..."
+      >
+      <button id="send">Enviar</button>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  FutureAI © 2026
+  FUTUREAI © 2026 — EXPLORE THE UNKNOWN
 </footer>
 
 <script>
-const form = document.getElementById("chatForm");
-const input = document.getElementById("userInput");
+const input = document.getElementById("question");
 const messages = document.getElementById("messages");
+const send = document.getElementById("send");
 
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
-
+function sendMessage() {
   const question = input.value.trim();
+
   if (!question) return;
 
   const userMessage = document.createElement("div");
-  userMessage.className = "message";
+  userMessage.className = "message user";
   userMessage.textContent = "Tú: " + question;
   messages.appendChild(userMessage);
 
   const answer = document.createElement("div");
   answer.className = "message";
   answer.textContent =
-    "FutureAI: ¡Gracias por tu mensaje! El sistema de inteligencia artificial estará conectado próximamente.";
+    "FutureAI: Tu mensaje ha sido recibido. " +
+    "La conexión con la inteligencia artificial real " +
+    "todavía está pendiente.";
   messages.appendChild(answer);
 
   input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+send.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
 });
 </script>
 
